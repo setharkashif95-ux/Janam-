@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy New Year 2027, Dua! ❤️ - From Arham</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0d0211;
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+  }
+
+  /* Frame System */
+  .frame {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    z-index: 1;
+  }
+
+  .frame.active {
+    display: flex;
+    opacity: 1;
+    z-index: 10;
+  }
+
+  /* Navigation Button */
+  .nav-btn {
+    margin-top: 22px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #ff4d79, #ff1e56);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 30, 86, 0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 50;
+  }
+
+  .nav-btn:active {
+    transform: scale(0.95);
+  }
+
+  .nav-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 50;
+  }
+
+  .nav-btn.secondary {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: none;
+  }
+
+  /* ================= FRAME 1: 3D DOOR ================= */
+  #frame1 {
+    background: radial-gradient(circle at center, #2d0a2e 0%, #0b010e 100%);
+    perspective: 1200px;
+  }
+
+  .door-scene {
+    position: relative;
+    width: 300px;
+    height: 440px;
+    border-radius: 16px;
+    box-shadow: 0 0 40px rgba(255, 77, 121, 0.35);
+    background: linear-gradient(180deg, #ff758c 0%, #ff7eb3 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .door-inside {
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+    z-index: 1;
+  }
+
+  .door-inside h1 {
+    font-size: 28px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    margin-bottom: 10px;
+  }
+
+  .door-inside p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .emoji-burst {
+    font-size: 32px;
+    animation: pulse 1.2s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.18); }
+  }
+
+  .door {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(145deg, #5a182d, #3b0d1c);
+    border: 2px solid #d4af37;
+    transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    backface-visibility: hidden;
+  }
+
+  .door-left {
+    left: 0;
+    transform-origin: left center;
+    justify-content: flex-end;
+    padding-right: 12px;
+    border-radius: 14px 0 0 14px;
+  }
+
+  .door-right {
+    right: 0;
+    transform-origin: right center;
+    justify-content: flex-start;
+    padding-left: 12px;
+    border-radius: 0 14px 14px 0;
+  }
+
+  .knob {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffe680, #b8860b);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  }
+
+  .door-scene.open .door-left {
+    transform: rotateY(-135deg);
+  }
+
+  .door-scene.open .door-right {
+    transform: rotateY(135deg);
+  }
+
+  .door-hint {
+    margin-top: 16px;
+    font-size: 15px;
+    color: #ffb3c6;
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ================= FRAME 2: TIMELINE & POETRY ================= */
+  #frame2 {
+    background: linear-gradient(160deg, #1a0624 0%, #3a0d2e 50%, #140217 100%);
+    justify-content: flex-start;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .frame-title {
+    font-size: 26px;
+    color: #ffd166;
+    text-align: center;
+    margin-bottom: 18px;
+    text-shadow: 0 0 15px rgba(255, 209, 102, 0.5);
+  }
+
+  .timeline {
+    width: 100%;
+    max-width: 460px;
+    border-left: 3px solid #ff4d79;
+    padding-left: 20px;
+    margin-bottom: 20px;
+  }
+
+  .t-item {
+    position: relative;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 117, 140, 0.3);
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(6px);
+  }
+
+  .t-item::before {
+    content: "❤";
+    position: absolute;
+    left: -31px;
+    top: 12px;
+    width: 20px;
+    height: 20px;
+    background: #ff1e56;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #fff;
+  }
+
+  .t-year {
+    font-weight: bold;
+    color: #ff8fa3;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  .t-text {
+    font-size: 14px;
+    color: #f8e8ee;
+    line-height: 1.45;
+  }
+
+  .poetry-box {
+    width: 100%;
+    max-width: 460px;
+    background: rgba(255, 77, 121, 0.12);
+    border: 1px dashed #ffd166;
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    direction: rtl;
+    font-size: 18px;
+    line-height: 2;
+    color: #fff0f3;
+  }
+
+  /* ================= FRAME 3: POLAROID GALLERY ================= */
+  #frame3 {
+    background: linear-gradient(135deg, #21071f 0%, #450b2c 100%);
+    justify-content: flex-start;
+    padding-top: 35px;
+    padding-bottom: 40px;
+  }
+
+  .polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 16px;
+  }
+
+  .polaroid {
+    background: #fff;
+    padding: 8px 8px 24px 8px;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    text-align: center;
+    color: #333;
+    transition: transform 0.3s;
+  }
+
+  .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+  .polaroid:nth-child(even) { transform: rotate(2deg); }
+  .polaroid:hover { transform: rotate(0deg) scale(1.04); z-index: 5; }
+
+  .polaroid img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #ffe3e8;
+  }
+
+  .polaroid span {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5a182d;
+  }
+
+  .upload-label {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #ffd166;
+    color: #2d0a2e;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(255, 209, 102, 0.35);
+  }
+
+  #photoInput {
+    display: none;
+  }
+
+  /* ================= FRAME 4: URDU LOVE LETTER ================= */
+  #frame4 {
+    background: radial-gradient(circle at top, #3d0c24 0%, #14020b 100%);
+    justify-content: flex-start;
+    padding-top: 35px;
+    padding-bottom: 40px;
+  }
+
+  .letter-paper {
+    width: 100%;
+    max-width: 480px;
+    background: linear-gradient(180deg, #fff5e6 0%, #ffe8cc 100%);
+    color: #3b1c22;
+    padding: 28px 22px;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+    border: 2px solid #d4af37;
+    direction: rtl;
+    text-align: right;
+    line-height: 2.1;
+    font-size: 18px;
+  }
+
+  .letter-paper h2 {
+    text-align: center;
+    color: #9e1946;
+    margin-bottom: 14px;
+    font-size: 24px;
+    border-bottom: 1px dashed #c99a5b;
+    padding-bottom: 8px;
+  }
+
+  .letter-sign {
+    margin-top: 18px;
+    text-align: left;
+    font-weight: bold;
+    color: #9e1946;
+    font-size: 20px;
+  }
+
+  /* ================= FRAME 5: FIREWORKS & 100 WISHES ================= */
+  #frame5 {
+    background: #05010a;
+    justify-content: flex-start;
+    padding-top: 25px;
+    padding-bottom: 35px;
+    overflow: hidden;
+  }
+
+  #fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: auto;
+  }
+
+  .finale-overlay {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 520px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .finale-headline {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 0 12px #ff1e56, 0 0 24px #ffd166, 0 0 40px #ff4d79;
+    margin-bottom: 8px;
+    animation: glowText 1.6s infinite alternate;
+  }
+
+  @keyframes glowText {
+    from { transform: scale(1); filter: brightness(1); }
+    to { transform: scale(1.04); filter: brightness(1.3); }
+  }
+
+  .finale-sub {
+    font-size: 13px;
+    color: #ffd166;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .wishes-wall {
+    flex: 1;
+    width: 100%;
+    overflow-y: auto;
+    pointer-events: auto;
+    background: rgba(15, 3, 25, 0.55);
+    border: 1px solid rgba(255, 209, 102, 0.35);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-content: flex-start;
+    backdrop-filter: blur(4px);
+  }
+
+  .wish-pill {
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(255, 30, 86, 0.25);
+    border: 1px solid rgba(255, 143, 163, 0.5);
+    color: #fff;
+    text-shadow: 0 0 6px rgba(255, 77, 121, 0.8);
+  }
+
+  .finale-actions {
+    pointer-events: auto;
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Floating Emojis */
+  .float-emoji {
+    position: fixed;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 999;
+    animation: floatUp 2.2s ease-out forwards;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.8); opacity: 1; }
+    100% { transform: translateY(-220px) scale(1.4); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- FRAME 1: 3D DOOR -->
+  <section id="frame1" class="frame active">
+    <div class="door-scene" id="doorScene" onclick="openDoor()">
+      <div class="door-inside">
+        <h1>Happy New Year 2027, Dua! ❤️</h1>
+        <p>Har naye saal ka sab se khoobsurat tohfa sirf tum ho. 💖</p>
+        <div class="emoji-burst">💋 🤗 ❤️ 😘</div>
+        <button class="nav-btn" onclick="event.stopPropagation(); goToFrame(2)">Next → Memories</button>
+      </div>
+      <div class="door door-left"><div class="knob"></div></div>
+      <div class="door door-right"><div class="knob"></div></div>
+    </div>
+    <p class="door-hint" id="doorHint">✨ Darwaza kholne ke liye tap karein ✨</p>
+  </section>
+
+  <!-- FRAME 2: TIMELINE & URDU POETRY -->
+  <section id="frame2" class="frame">
+    <h2 class="frame-title">2023 se 2027 Tak Ka Safar ❤️</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-year">2023 — Pehli Pehchan</div>
+        <div class="t-text">Jab tum meri zindagi mein aayin, tab se har din khaas ban gaya.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2024 — Pyar Ka Izhar</div>
+        <div class="t-text">Wo lambi baatein, hansi, aur ek doosre ko aur gehrai se samajhna.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2025 — Mazboot Rishta</div>
+        <div class="t-text">Har mushkil aur khushi mein tumhara saath meri sab se badi taaqat bana.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2026 — Anmol Yaadein</div>
+        <div class="t-text">Tumhari har muskurahat mere dil mein hamesha ke liye qaid ho gayi.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2027 — Hamesha Ke Liye</div>
+        <div class="t-text">Aane wala har saal bas tumhare naam, meri jaan Dua! 🎆</div>
+      </div>
+    </div>
+
+    <div class="poetry-box">
+      تیرے ساتھ گزرے ہر لمحے کی خوشبو میرے دل میں ہے،<br>
+      2023 سے 2027 تک کا یہ سفر میری زندگی کی سب سے حسین دعا ہے۔<br>
+      نیا سال آئے تو بس اتنی سی التجا ہے رب سے،<br>
+      ہر سال تیرا ہاتھ میرے ہاتھ میں اور تو ہمیشہ میری رہے۔ ❤️
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn secondary" onclick="goToFrame(1)">← Back</button>
+      <button class="nav-btn" onclick="goToFrame(3)">Next → Our Pics</button>
+    </div>
+  </section>
+
+  <!-- FRAME 3: POLAROID PHOTOS -->
+  <section id="frame3" class="frame">
+    <h2 class="frame-title">Hamari Khoobsurat Yaadein 📸</h2>
+    <label for="photoInput" class="upload-label">📷 Apni 4 Photos Select Karein</label>
+    <input type="file" id="photoInput" accept="image/*" multiple onchange="loadUserPhotos(event)">
+
+    <div class="polaroid-grid">
+      <div class="polaroid">
+        <img id="img0" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><rect width='100%' height='100%' fill='%23ffccd5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%239e1946' font-size='18'>Photo 1 ❤️</text></svg>" alt="Photo 1">
+        <span>Always You & Me</span>
+      </div>
+      <div class="polaroid">
+        <img id="img1" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><rect width='100%' height='100%' fill='%23ffb3c6'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%239e1946' font-size='18'>Photo 2 💖</text></svg>" alt="Photo 2">
+        <span>My Favorite Smile</span>
+      </div>
+      <div class="polaroid">
+        <img id="img2" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><rect width='100%' height='100%' fill='%23ffccd5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%239e1946' font-size='18'>Photo 3 😘</text></svg>" alt="Photo 3">
+        <span>Partners in Crime</span>
+      </div>
+      <div class="polaroid">
+        <img id="img3" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><rect width='100%' height='100%' fill='%23ffb3c6'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%239e1946' font-size='18'>Photo 4 💍</text></svg>" alt="Photo 4">
+        <span>Forever & Always</span>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn secondary" onclick="goToFrame(2)">← Back</button>
+      <button class="nav-btn" onclick="goToFrame(4)">Next → Letter for Dua</button>
+    </div>
+  </section>
+
+  <!-- FRAME 4: URDU LOVE LETTER -->
+  <section id="frame4" class="frame">
+    <div class="letter-paper">
+      <h2>میری پیاری دعا کے نام 💌</h2>
+      <p>
+        اسلام علیکم میری جان،<br><br>
+        نیا سال 2027 مبارک ہو! آج جب میں پیچھے مڑ کر 2023 سے اب تک کے سفر کو دیکھتا ہوں، تو مجھے صرف تمہاری محبت، تمہاری مسکراہٹ اور تمہارا ساتھ نظر آتا ہے۔ تم صرف میری محبت نہیں ہو، بلکہ میری ہر دعا کا جواب ہو۔<br><br>
+        زندگی میں چاہے کتنی ہی خوشیاں آئیں یا مشکلات، میں ہمیشہ تمہارے ساتھ کھڑا رہوں گا۔ تمہاری آنکھوں کی چمک اور تمہارا ہنستا ہوا چہرہ میری پوری دنیا ہے۔ دعا ہے کہ 2027 اور آنے والا ہر سال ہمارے پیار کو اور مضبوط کرے اور ہمیں جلد ایک دوسرے کے ہمیشہ کے لیے کر دے۔<br><br>
+        میں تم سے بے پناہ محبت کرتا ہوں اور تمہیں بہت یاد کرتا ہوں۔
+      </p>
+      <div class="letter-sign">
+        صرف تمہارا،<br>
+        ارحم ❤️
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn secondary" onclick="goToFrame(3)">← Back</button>
+      <button class="nav-btn" onclick="goToFrame(5)">Next → Grand Finale 🎆</button>
+    </div>
+  </section>
+
+  <!-- FRAME 5: FIREWORKS & 100 WISHES -->
+  <section id="frame5" class="frame">
+    <canvas id="fireworksCanvas"></canvas>
+    <div class="finale-overlay">
+      <h1 class="finale-headline">Happy New Year Janam! 🎆❤️</h1>
+      <p class="finale-sub">Screen par kahin bhi tap karein patakhe chalane ke liye!</p>
+      <div class="wishes-wall" id="wishesWall"></div>
+      <div class="finale-actions">
+        <button class="nav-btn secondary" onclick="goToFrame(4)">← Back</button>
+        <button class="nav-btn" onclick="grandSalvo()">Grand Fireworks Show 🎆</button>
+      </div>
+    </div>
+  </section>
+
+<script>
+  // Navigation
+  function goToFrame(num) {
+    document.querySelectorAll('.frame').forEach(f => f.classList.remove('active'));
+    const target = document.getElementById('frame' + num);
+    if (target) {
+      target.classList.add('active');
+      target.scrollTop = 0;
+    }
+    if (num === 5) {
+      startFireworks();
+      grandSalvo();
+    }
+  }
+
+  // Frame 1: Open Door
+  let doorOpened = false;
+  function openDoor() {
+    const scene = document.getElementById('doorScene');
+    scene.classList.add('open');
+    document.getElementById('doorHint').textContent = "I Love You Dua! ❤️";
+    if (!doorOpened) {
+      doorOpened = true;
+      const emojis = ['💋', '🤗', '❤️', '😘', '💖', '🎆'];
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'float-emoji';
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          el.style.left = (15 + Math.random() * 70) + 'vw';
+          el.style.top = (45 + Math.random() * 35) + 'vh';
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 2200);
+        }, i * 110);
+      }
+    }
+  }
+
+  // Frame 3: Upload Photos
+  function loadUserPhotos(event) {
+    const files = event.target.files;
+    for (let i = 0; i < Math.min(files.length, 4); i++) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('img' + i);
+        if (img) img.src = e.target.result;
+      };
+      reader.readAsDataURL(files[i]);
+    }
+  }
+
+  // Frame 5: Populate Exactly 100 Wishes
+  (function buildWishes() {
+    const wall = document.getElementById('wishesWall');
+    const phrases = [
+      "Kiss U 💋",
+      "Hug U 🤗",
+      "I Love U ❤️",
+      "I Miss U 🥺",
+      "Happy New Year 2027 🎆"
+    ];
+    for (let i = 0; i < 100; i++) {
+      const pill = document.createElement('span');
+      pill.className = 'wish-pill';
+      pill.textContent = phrases[i % phrases.length];
+      wall.appendChild(pill);
+    }
+  })();
+
+  // Frame 5: Fireworks Canvas
+  const canvas = document.getElementById('fireworksCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let fireworksRunning = false;
+  let autoTimer = null;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function createBurst(x, y) {
+    const colors = ['#ff1e56', '#ffd166', '#ff8fa3', '#c77dff', '#4cc9f0', '#ffffff'];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const count = 38;
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.2);
+      const speed = 2 + Math.random() * 4.5;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1,
+        color,
+        size: 2 + Math.random() * 2.5
+      });
+    }
+  }
+
+  function grandSalvo() {
+    for (let i = 0; i < 6; i++) {
+      setTimeout(() => {
+        createBurst(
+          canvas.width * (0.15 + Math.random() * 0.7),
+          canvas.height * (0.12 + Math.random() * 0.45)
+        );
+      }, i * 250);
+    }
+  }
+
+  canvas.addEventListener('click', (e) => {
+    createBurst(e.clientX, e.clientY);
+  });
+
+  function animateFireworks() {
+    if (!fireworksRunning) return;
+    ctx.fillStyle = 'rgba(5, 1, 10, 0.2)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.05;
+      p.alpha -= 0.015;
+      if (p.alpha <= 0) {
+        particles.splice(i, 1);
+      } else {
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animateFireworks);
+  }
+
+  function startFireworks() {
+    if (fireworksRunning) return;
+    fireworksRunning = true;
+    animateFireworks();
+    autoTimer = setInterval(() => {
+      if (document.getElementById('frame5').classList.contains('active')) {
+        createBurst(
+          canvas.width * (0.15 + Math.random() * 0.7),
+          canvas.height * (0.15 + Math.random() * 0.45)
+        );
+      }
+    }, 900);
+  }
+</script>
+</body>
+</html>
